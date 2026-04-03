@@ -1,0 +1,93 @@
+﻿@model AjItSluationLtd.Models.School
+
+@{
+    ViewData["Title"] = "Details";
+}
+<h1>Details</h1>
+
+<div class="col-md-9">
+
+    <div class="card">
+        <div class="card-body">
+
+            @if (!string.IsNullOrEmpty(Model.Picture))
+            {
+                <img src="~/uploads/@Model.Picture" width="80" height="100" class="float-end" />
+            }
+            <dl class="row">
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Board)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Board.BoardName)
+                </dd>
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.SchoolName)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.SchoolName)
+                </dd>
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Location)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Location)
+                </dd>
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Established)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Established)
+                </dd>
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.TotalStudent)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.TotalStudent)
+                </dd>
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.PassingRate)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.PassingRate)
+                </dd>
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.IsFamous)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.IsFamous)
+
+            </dl>
+        </div>
+        <div class="card">
+            <div class="card-header bg-primary text-white"> <h5 class="text-center">Monthly Report </h5> </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Revenue</th>
+                            <th>Expense</th>
+                            <th>Report Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var Rep in Model.MonthlyReports)
+                        {
+                            <tr>
+                                <td>@Rep.MonthlyRevenue</td>
+                                <td>@Rep.MonthlyExpense</td>
+                                <td>@Rep.ReportPublishedDate</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div class="mt-2">
+    <a asp-action="Edit" asp-route-id="@Model?.SchoolId" class="btn btn-primary">Edit</a> |
+    <a asp-action="Index" class="btn btn-info">Back to List</a>
+</div>

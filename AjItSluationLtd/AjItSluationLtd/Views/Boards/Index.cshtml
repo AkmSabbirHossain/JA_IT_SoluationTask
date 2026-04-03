@@ -1,0 +1,33 @@
+﻿@model IEnumerable<AjItSluationLtd.Models.Board>
+
+@{
+    ViewData["Title"] = "Boards Index";
+}
+
+<h2 class="mb-3">Boards List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary mb-3">+ Add New Board</a>
+</p>
+
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.First().BoardName)</th>
+            <th style="width:220px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var board in Model)
+        {
+            <tr>
+                <td>@board.BoardName</td>
+                <td>
+ 
+                    <a asp-action="Edit" asp-route-id="@board.BoardId" class="btn btn-warning btn-sm me-1">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@board.BoardId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

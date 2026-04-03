@@ -1,0 +1,27 @@
+﻿@model AjItSluationLtd.Models.Board
+
+@{
+    ViewData["Title"] = "Edit Board";
+}
+
+<h2>Edit Board</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="BoardId" />
+
+    <div class="form-group">
+        <label asp-for="BoardName" class="control-label"></label>
+        <input asp-for="BoardName" class="form-control" />
+        <span asp-validation-for="BoardName" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,83 @@
+﻿@model IEnumerable<AjItSluationLtd.Models.School>
+
+@{
+    ViewData["Title"] = "Schools - Index";
+
+}
+
+
+<div class="d-flex align-items-center mb-4">
+    <p class="mt-3">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Create New School
+        </a>
+    </p>
+    <h2 class="mb-0 mx-auto text-center">Schools List</h2>
+
+    <a asp-action="MonthlyReportPdf"
+       asp-controller="Reports"
+       asp-route-startDate="@ViewBag.StartDate"
+       asp-route-endDate="@ViewBag.EndDate"
+       class="btn btn-danger btn-lg shadow-sm">
+        <i class="bi bi-file-pdf-fill"></i> Download PDF
+    </a>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-hover table-striped align-middle">
+            <thead class="table-info">
+                <tr>
+                    <th>Board</th>
+                    <th>School Name</th>
+                    <th>Location</th>
+                    <th>Established</th>
+                    <th class="text-center">Total Students</th>
+                    <th class="text-center">Passing Rate</th>
+                    <th class="text-center">Famous</th>
+                    <th>Image</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var stu in Model)
+                {
+                    <tr>
+                        <td>@stu.Board?.BoardName</td>
+                        <td>@stu.SchoolName</td>
+                        <td>@stu.Location</td>
+                        <td>@stu.Established.ToString("dd MMM yyyy")</td>
+                        <td class="text-center">@stu.TotalStudent</td>
+                        <td class="text-center">@stu.PassingRate %</td>
+                        <td class="text-center">
+                            @if (stu.IsFamous)
+                            {
+                                <span class="badge bg-success">Yes</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">No</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(stu.Picture))
+                            {
+                                <img src="~/uploads/@stu.Picture" width="50" height="60" class="img-thumbnail" alt="School Image" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No Image</span>
+                            }
+                        </td>
+                        <td class="text-center text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@stu.SchoolId" class="btn btn-sm btn-secondary">Edit</a>
+                            <a asp-action="Details" asp-route-id="@stu.SchoolId" class="btn btn-sm btn-primary">Details</a>
+                            <a asp-action="Delete" asp-route-id="@stu.SchoolId" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

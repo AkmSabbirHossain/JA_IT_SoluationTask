@@ -1,0 +1,141 @@
+﻿@model IEnumerable<AjItSluationLtd.Models.MonthlyReport>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Monthly Financial Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #007bff;
+            padding-bottom: 15px;
+        }
+
+            .header h1 {
+                margin: 0;
+                color: #007bff;
+            }
+
+        .info {
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .total-row {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+
+        .profit {
+            color: green;
+            font-weight: bold;
+        }
+
+        .loss {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>School Monthly Financial Report</h1>
+  
+    </div>
+
+    <!-- Info -->
+    <div class="info">
+        <strong>Report Generated:</strong> @DateTime.Now.ToString("dd MMMM yyyy, hh:mm tt")<br />
+
+        @if (ViewBag.StartDate != null && ViewBag.EndDate != null)
+        {
+            <strong>Period:</strong>
+            @((ViewBag.StartDate as DateTime?)?.ToString("dd MMM yyyy") ?? "-")
+
+            @((ViewBag.EndDate as DateTime?)?.ToString("dd MMM yyyy") ?? "-")
+        }
+    </div>
+
+    <!-- Main Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>School Name</th>
+                <th>Board</th>
+                <th>Location</th>
+                <th class="text-right">Revenue (৳)</th>
+                <th class="text-right">Expense (৳)</th>
+                <th class="text-right">Profit/Loss (৳)</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                decimal totalRevenue = 0;
+                decimal totalExpense = 0;
+                decimal totalProfit = 0;
+            }
+            @foreach (var report in Model)
+            {
+                var profit = report.MonthlyRevenue - report.MonthlyExpense;
+                totalRevenue += report.MonthlyRevenue;
+                totalExpense += report.MonthlyExpense;
+                totalProfit += profit;
+
+                <tr>
+                    <td>@report.School?.SchoolName</td>
+                    <td>@report.School?.Board?.BoardName</td>
+                    <td>@report.School?.Location</td>
+                    <td class="text-right">@report.MonthlyRevenue.ToString("N0")</td>
+                    <td class="text-right">@report.MonthlyExpense.ToString("N0")</td>
+                    <td class="text-right @(profit >= 0 ? "profit" : "loss")">@profit.ToString("N0")</td>
+                    <td>@report.ReportPublishedDate.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+
+        </tbody>
+        
+        <tfoot>
+            <tr class="total-row">
+                <td colspan="3" class="text-right"><strong>Total</strong></td>
+                <td class="text-right"><strong>@totalRevenue.ToString("N0")</strong></td>
+                <td class="text-right"><strong>@totalExpense.ToString("N0")</strong></td>
+                <td class="text-right @(totalProfit >= 0 ? "profit" : "loss")"><strong>@totalProfit.ToString("N0")</strong></td>
+                <td></td>
+            </tr>
+        </tfoot>
+</body>
+</html>
